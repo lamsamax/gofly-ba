@@ -46,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="bs" className={`${inter.variable} ${cormorant.variable}`}>
       <body>
+        {/* Arriving on a #hash (reload / link from another page): hide the page
+            until SmoothScrollProvider has jumped to the section. */}
+        <script dangerouslySetInnerHTML={{ __html: `if (location.hash.length > 1) document.documentElement.classList.add('hash-jump');` }} />
 
         {/* Intro loading screen */}
         <div

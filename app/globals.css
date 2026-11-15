@@ -17,7 +17,10 @@ html {
   scroll-behavior: auto;
 }
 
-body { overflow-x: hidden; background: #050505; }
+body { overflow-x: hidden; background: #050505; transition: opacity 0.35s ease; }
+
+/* Hidden while jumping to a #hash on arrival — avoids flashing the hero first. */
+html.hash-jump body { opacity: 0; transition: none; }
 
 body::after {
   content: '';

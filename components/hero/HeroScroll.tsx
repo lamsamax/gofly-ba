@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { smoothScrollTo } from '@/components/providers/SmoothScrollProvider';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -178,7 +179,10 @@ export function HeroScroll() {
           {/* Skrol button — desktop only */}
           {!isMobile && (
             <button
-              onClick={() => window.scrollBy({ top: window.innerHeight * 3, behavior: 'smooth' })}
+              onClick={() => {
+                const st = ScrollTrigger.getAll().find((t) => t.trigger === heroRef.current);
+                smoothScrollTo(st ? st.end : window.innerHeight * 3);
+              }}
               style={{
                 position: 'absolute', bottom: '4.5rem', right: '3.5rem', width: '30%',
                 display: 'flex', flexDirection: 'column', gap: '0.8rem',
