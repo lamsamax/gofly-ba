@@ -283,7 +283,15 @@ export function DestinationPageClient({ slug }: { slug: string }) {
             ))}
           </div>
 
-          {/* Destination image */}
+          {/* Destination image (ili plakat putovanja ako postoji) */}
+          {dest.poster ? (
+            <a href={dest.poster} target="_blank" rel="noopener noreferrer"
+              className="block rounded-3xl overflow-hidden max-w-md w-full mx-auto lg:ml-auto"
+              style={{ border: '1px solid rgba(200,169,110,0.15)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={dest.poster} alt={`${dest.name} – ${dest.tagline}`} className="block w-full h-auto" />
+            </a>
+          ) : (
           <div className="rounded-3xl overflow-hidden aspect-[4/3] relative"
             style={{ border: '1px solid rgba(200,169,110,0.08)' }}>
             {destCard?.image ? (
@@ -298,8 +306,52 @@ export function DestinationPageClient({ slug }: { slug: string }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </div>
+          )}
         </div>
       </section>
+
+      {/* Opcije letova — dark */}
+      {dest.flightOptions && dest.flightOptions.length > 0 && (
+        <section className="bg-[#050505] border-t border-white/[0.04] px-8 md:px-16 py-20">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-[10px] tracking-[0.5em] uppercase text-[#c8a96e]/60 mb-4">Letovi</p>
+            <h2 className="font-[family-name:var(--font-cormorant)] text-4xl font-light text-white mb-4">
+              Opcije letova
+            </h2>
+            {dest.flightInfo && <p className="text-sm text-white/40 leading-relaxed mb-10">{dest.flightInfo}</p>}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {dest.flightOptions.map((opt, i) => (
+                <div key={i} className="p-6 rounded-2xl"
+                  style={{ background: 'rgba(200,169,110,0.03)', border: '1px solid rgba(200,169,110,0.1)' }}>
+                  <div className="flex items-baseline justify-between mb-5">
+                    <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-light text-white">{opt.label}</h3>
+                    {opt.note && <span className="text-[10px] tracking-[0.3em] uppercase text-[#c8a96e]/70">{opt.note}</span>}
+                  </div>
+                  <div className="flex flex-col">
+                    {opt.legs.map((leg, j) => (
+                      <div key={j} className="py-4 border-t border-white/[0.06]">
+                        <div className="flex items-center justify-between mb-2">
+                          <p className="text-[10px] tracking-[0.3em] uppercase text-white/35">
+                            {j === 0 ? '✈' : '🛬'} {leg.direction}
+                          </p>
+                          <p className="text-xs text-white/50">{leg.date}</p>
+                        </div>
+                        <div className="flex items-center gap-3 text-sm">
+                          <span className="text-white font-medium">{leg.departTime}</span>
+                          <span className="text-white/50">{leg.from}</span>
+                          <span className="text-[#c8a96e]/50">→</span>
+                          <span className="text-white font-medium">{leg.arriveTime}</span>
+                          <span className="text-white/50">{leg.to}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Mini galerija — dark */}
       {dest.gallery && dest.gallery.length > 0 && (

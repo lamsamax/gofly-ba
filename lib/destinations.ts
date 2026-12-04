@@ -35,6 +35,21 @@ export interface LanguagePhrase {
   translation: string;
 }
 
+export interface FlightLeg {
+  direction: string;
+  date: string;
+  from: string;
+  departTime: string;
+  to: string;
+  arriveTime: string;
+}
+
+export interface FlightOption {
+  label: string;
+  note?: string;
+  legs: FlightLeg[];
+}
+
 export interface Destination {
   slug: string;
   name: string;
@@ -65,6 +80,11 @@ export interface Destination {
   travelTips?: TravelTip[];
   languagePhrases?: LanguagePhrase[];
   gallery?: { src: string; caption: string }[];
+  /** Plakat/flajer putovanja — prikazuje se pored priče umjesto slike destinacije. */
+  poster?: string;
+  /** Opcije letova prikazane kao tekst. */
+  flightOptions?: FlightOption[];
+  flightInfo?: string;
 }
 
 export const DESTINATIONS: Record<string, Destination> = {
@@ -72,129 +92,169 @@ export const DESTINATIONS: Record<string, Destination> = {
     slug: 'istanbul',
     name: 'Istanbul',
     region: 'Turska',
-    tagline: 'Avanturistički Pohod',
+    tagline: 'Novogodišnje putovanje',
     heroGradient: 'linear-gradient(135deg, #1a0a00 0%, #3d1a00 50%, #1a0a00 100%)',
-    price: '1.299,00 KM',
-    priceNote: 'promo cijena',
-    duration: '6 dana / 5 noći',
-    dates: '17.05. – 22.05.2026.',
-    capacity: '30%',
-    difficulty: '★★★☆☆',
+    price: '529,00 KM',
+    priceNote: 'za studente i mlade · prvih 10 putnika 629,00 KM',
+    duration: '4 dana / 3 noći',
+    dates: '30.12.2026. – 02.01.2027.',
+    capacity: 'Prvih 10 mjesta po promo cijeni',
+    difficulty: '★★☆☆☆',
     difficultyFun: '★★★★★',
     difficultyActivity: '★★★☆☆',
     hasKids: 'DA',
-    route: 'Istanbul – Kapadokija – Nevşehir – Uçhisar – Zelve – Göreme',
+    route: 'Sarajevo – Istanbul – Sarajevo',
+    poster: '/images/istanbul-nova-godina.jpg',
     story: {
-      quote: 'Našu priču započinjemo u Kapadokiji, zemlji neobičnih stijena i pejzaža koji izgledaju kao da su sa druge planete.',
+      quote: 'Dočekajte Novu godinu u Istanbulu — gradu na dva kontinenta, pod vatrometom iznad Bosfora.',
       paragraphs: [
-        'U srcu ove regije dočekaće nas nestvarne doline, drevni podzemni gradovi i pećinske kuće uklesane u stijene. Poseban doživljaj pruža let balonom u ranim jutarnjim satima, kada se iznad bajkovitog krajolika polako podižu desetine šarenih balona. Kapadokija nije samo prirodno čudo, već i mjesto bogate tradicije, autentične kuhinje i nezaboravne atmosfere.',
-        'Nakon magičnih pejzaža, put nas vodi u Istanbul – grad koji ponosno spaja Evropu i Aziju. Ovdje se prošlost i sadašnjost susreću na svakom koraku. Impozantna Aja Sofija, veličanstvena Plava džamija i živopisni bazari pričaju priče stare stoljećima. Šetnja uskim ulicama, miris začina i pogled na Bosfor stvaraju jedinstven doživljaj grada koji nikoga ne ostavlja ravnodušnim.',
-        'Ovo putovanje donosi savršen spoj prirodnih ljepota, kulture i historije – iskustvo koje se pamti dugo nakon povratka kući.',
+        'Malo koji grad ispraća staru i dočekuje novu godinu kao Istanbul. Kada se otkuca ponoć, nebo iznad Bosfora zasja hiljadama boja, a cijeli grad izađe na obale da zajedno proslavi početak nove godine. Mi ćemo taj trenutak dočekati na Aga kapiji (Ağa Kapısı), jednom od najljepših vidikovaca s pogledom na Zlatni rog, Bosfor i osvijetljenu staru jezgru grada.',
+        'Istanbul je grad u kojem se Evropa i Azija susreću, a prošlost i sadašnjost žive jedna pored druge. Aja Sofija, Plava džamija, Topkapi palata, Galata kula i živopisna Kapali čaršija pričaju priče stare stoljećima, dok mirisi začina, turske kahve i svježeg simita prate svaki vaš korak kroz uske ulice starog grada.',
+        'Za četiri dana vodimo vas na obilazak grada, krstarenje Bosforom, shopping i dovoljno slobodnog vremena da Istanbul doživite na svoj način. Let iz Sarajeva sa Pegasusom, smještaj, transferi, pratilac grupe — i kafa :) — sve je organizovano. Vi samo ponesite dobro raspoloženje.',
       ],
     },
     days: [
       {
-        number: 1, date: '17.05.', dayName: 'NEDJELJA', title: 'Sarajevo – Istanbul',
+        number: 1, date: '30.12.', dayName: 'SRIJEDA', title: 'Sarajevo – Istanbul',
         activities: [
-          { time: '05:00h', icon: 'bus', text: 'Polazak autobusima iz Sarajeva.' },
-          { time: '07:30h', icon: 'plane-up', text: 'Let za Istanbul.' },
-          { time: '10:45h', icon: 'plane-down', text: 'Dolazak u Istanbul.' },
-          { icon: 'walk', text: 'Transfer do hotela i smještaj.' },
-          { icon: 'walk', text: 'Slobodno popodne za istraživanje.' },
-          { icon: 'hotel', text: 'Noćenje u Istanbulu.' },
+          { time: '11:10h', icon: 'bus', text: 'Okupljanje na sarajevskom aerodromu (cca).' },
+          { time: '13:10h', icon: 'plane-up', text: 'Let iz Sarajeva za Istanbul (Pegasus).' },
+          { time: '17:00h', icon: 'plane-down', text: 'Dolazak u Istanbul (po lokalnom vremenu).' },
+          { icon: 'bus', text: 'Transfer do smještaja.' },
+          { icon: 'hotel', text: 'Check in i vrijeme za odmor. Slobodno vrijeme.' },
+          { icon: 'hotel', text: 'Noćenje.' },
         ],
       },
       {
-        number: 2, date: '18.05.', dayName: 'PONEDJELJAK', title: 'Istanbul – Obilazak grada',
+        number: 2, date: '31.12.', dayName: 'ČETVRTAK', title: 'Istanbul – Doček Nove godine',
         activities: [
-          { icon: 'food', text: 'Doručak u hotelu.' },
-          { icon: 'walk', text: 'Obilazak Aja Sofije i Plave džamije.' },
-          { icon: 'walk', text: 'Šetnja kroz Grand Bazaar.' },
-          { icon: 'walk', text: 'Krstarenje Bosforom (fakultativno, 15 EUR).' },
-          { icon: 'food', text: 'Turska večera u centru grada.' },
-          { icon: 'hotel', text: 'Noćenje u Istanbulu.' },
+          { icon: 'bus', text: 'Obilazak grada busom.' },
+          { icon: 'walk', text: 'Slobodno vrijeme za pripremu za novogodišnju noć.' },
+          { icon: 'info', text: 'Doček Nove godine na Aga kapiji (Ağa Kapısı) uz pogled na vatromet iznad Bosfora.' },
+          { icon: 'hotel', text: 'Noćenje.' },
         ],
       },
       {
-        number: 3, date: '19.05.', dayName: 'UTORAK', title: 'Istanbul – Kapadokija',
+        number: 3, date: '01.01.', dayName: 'PETAK', title: 'Istanbul – Krstarenje i shopping',
         activities: [
-          { icon: 'food', text: 'Doručak i odjava iz hotela.' },
-          { time: '10:00h', icon: 'plane-up', text: 'Let za Nevşehir (Kapadokija).' },
-          { time: '11:30h', icon: 'plane-down', text: 'Dolazak u Kapadokiju.' },
-          { icon: 'bus', text: 'Transfer do hotela.' },
-          { icon: 'walk', text: 'Obilazak Göreme otvorenog muzeja.' },
-          { icon: 'hotel', text: 'Noćenje u pećinskom hotelu u Kapadokiji.' },
+          { icon: 'walk', text: 'Krstarenje Bosforom.' },
+          { icon: 'walk', text: 'Shopping.' },
+          { icon: 'walk', text: 'Slobodno vrijeme.' },
+          { icon: 'hotel', text: 'Noćenje.' },
         ],
       },
       {
-        number: 4, date: '20.05.', dayName: 'SRIJEDA', title: 'Kapadokija – Baloni & Doline',
+        number: 4, date: '02.01.', dayName: 'SUBOTA', title: 'Istanbul – Sarajevo',
         activities: [
-          { time: '04:30h', icon: 'plane-up', text: 'Let balonom nad dolinama (fakultativno, 200–250 EUR).' },
-          { icon: 'food', text: 'Champagne doručak nakon leta.' },
-          { icon: 'walk', text: 'Obilazak Crvene i Zelene doline (Crvena tura, 50 EUR).' },
-          { icon: 'walk', text: 'Posjeta Uçhisar tvrđavi.' },
-          { icon: 'food', text: 'Tradicionalna turska večera.' },
-          { icon: 'hotel', text: 'Noćenje u Kapadokiji.' },
-        ],
-      },
-      {
-        number: 5, date: '21.05.', dayName: 'ČETVRTAK', title: 'Kapadokija – Podzemni gradovi',
-        activities: [
-          { icon: 'food', text: 'Doručak u hotelu.' },
-          { icon: 'walk', text: 'Obilazak podzemnog grada Derinkuyu.' },
-          { icon: 'walk', text: 'Ihlara dolina – šetnja kanjonom.' },
-          { icon: 'walk', text: 'Posjeta keramičarskim i lončarskim radionicama.' },
-          { icon: 'food', text: 'Večera s turskom muzičkom tradicijom.' },
-          { icon: 'hotel', text: 'Noćenje u Kapadokiji.' },
-        ],
-      },
-      {
-        number: 6, date: '22.05.', dayName: 'PETAK', title: 'Kapadokija – Sarajevo',
-        activities: [
-          { icon: 'hotel', text: 'Check out iz hotela.' },
+          { icon: 'hotel', text: 'Check out iz smještaja.' },
           { icon: 'bus', text: 'Transfer do aerodroma.' },
-          { time: '08:50h', icon: 'plane-up', text: 'Let za Istanbul.' },
-          { time: '18:50h', icon: 'plane-up', text: 'Let za Sarajevo.' },
-          { time: '19:45h', icon: 'plane-down', text: 'Dolazak u Sarajevo.' },
+          { time: '12:10h ili 15:20h', icon: 'plane-up', text: 'Let iz Istanbula za Sarajevo (ovisno o opciji leta).' },
+          { time: '12:05h ili 15:15h', icon: 'plane-down', text: 'Dolazak u Sarajevo (po lokalnom vremenu).' },
         ],
       },
     ],
+    flightOptions: [
+      {
+        label: 'Opcija 1',
+        note: 'Raniji povratak',
+        legs: [
+          { direction: 'Polazak', date: '30.12.2026.', from: 'Sarajevo', departTime: '13:10', to: 'Istanbul', arriveTime: '17:00' },
+          { direction: 'Povratak', date: '02.01.2027.', from: 'Istanbul', departTime: '12:10', to: 'Sarajevo', arriveTime: '12:05' },
+        ],
+      },
+      {
+        label: 'Opcija 2',
+        note: 'Kasniji povratak',
+        legs: [
+          { direction: 'Polazak', date: '30.12.2026.', from: 'Sarajevo', departTime: '13:10', to: 'Istanbul', arriveTime: '17:00' },
+          { direction: 'Povratak', date: '02.01.2027.', from: 'Istanbul', departTime: '15:20', to: 'Sarajevo', arriveTime: '15:15' },
+        ],
+      },
+    ],
+    flightInfo: 'Letovi su sa aviokompanijom Pegasus, tarifa LIGHT. Sva vremena su lokalna (Istanbul je 2 sata ispred Sarajeva).',
     notes: [
       'Plan je podložan promjeni uslijed subjektivnih i objektivnih okolnosti i agencija zadržava pravo promjene i izmjene.',
-      'Plan je kreiran više za avanturiste nego za turiste.',
-      'Plan nije za osobe koje su razmažene i koje nisu spremne za avanturu.',
-      'Ovo putovanje je organizovano za stalne putnike GoFly agencije i napominjemo da kako organizujemo sebi i prijateljima, tako ćemo i ostalim putnicima.',
-      'Za ovo putovanje važe opći uslovi putovanja agencije GoFly d.o.o.',
-      'U toku cijelog putovanja angažovan je lokalni vodič koji će biti sa nama tokom cijelog putovanja.',
-      'Sobe u hotelima su sa dva kreveta ili tri po želji.',
+      'Konačna opcija povratnog leta potvrđuje se prilikom prijave, u dogovoru sa agencijom.',
+      'Cijena od 529,00 KM važi za studente i mlade, a cijena od 629,00 KM za prvih 10 putnika.',
+      'Ovo putovanje je organizovano za stalne putnike na putovanjima Victorius travel agencije i napominjemo da kako organizujemo sebi i prijateljima, tako ćemo i ostalim putnicima.',
+      'Za ovo putovanje važe opći uslovi putovanja agencije Victorius d.o.o.',
+      'U toku cijelog putovanja sa grupom je pratilac grupe.',
     ],
     included: [
-      'Povratna karta avio prevoza iz Sarajeva – Turkish Airlines',
-      'Kabinski kofer i check in kofer do 23kg',
-      '2 noći u dvokrevetnim sobama sa doručkom u Hotelu 3* u Istanbulu',
-      '3 noći u dvokrevetnim sobama sa doručkom u pećinskom Hotelu 3* u Kapadokiji',
-      'Transfer aerodrom – Istanbul – aerodrom',
-      'Transfer aerodrom – Kapadokija – aerodrom',
+      'Povratna avio karta iz Sarajeva – Pegasus (tarifa LIGHT)',
+      '3 noći smještaja u Istanbulu',
+      'Transfer aerodrom – smještaj – aerodrom',
       'Usluge pratioca grupe u toku cijelog putovanja',
       'Usluge agencije',
       'PDV',
     ],
     notIncluded: [
-      'Fakultativni izlet: Let balonom – 200–250 EUR',
-      'Fakultativni izlet: Crvena tura – 50 EUR',
-      'Fakultativni izlet: Zelena tura – 50 EUR',
-      'Fakultativni izlet: vožnja kvadom i jahanje konja (40–45 EUR)',
-      'Fakultativni izlet: obilazak Istanbula – 30 EUR',
-      'Fakultativni izlet: krstarenje Bosforom – 15 EUR',
-      'Fakultativni izlet: turska večer – 35 EUR',
-      'Individualne troškove ulaznica u muzeje i sl.',
-      'Bakšiš za vodiča',
-      'PZO 16,00 KM (obavezno u grupi ili individualno)',
+      'Doplatu za kofer',
+      'Individualne troškove ulaznica u muzeje, džamije i sl.',
+      'Individualne troškove',
+      'Bakšiš za pratioca grupe',
+      'PZO 16,00 KM (obavezno u grupi ili individualno na preporučenu osiguranu sumu od 30.000 eura)',
     ],
     installments: [
-      { label: 'Prva rata i prijava', amount: '500,00 KM', deadline: 'do sredine marta' },
-      { label: 'Druga rata', amount: '500,00 KM', deadline: 'do sredine aprila' },
-      { label: 'Treća rata', amount: 'ostatak', deadline: 'do 10 dana prije putovanja' },
+      { label: 'Prijava i prva rata', amount: '200,00 KM', deadline: 'prilikom prijave' },
+      { label: 'Druga rata', amount: 'ostatak', deadline: 'deset dana prije putovanja' },
+    ],
+    travelTips: [
+      {
+        title: 'Valuta i plaćanja',
+        icon: '💶',
+        text: 'Službena valuta je turska lira (TRY). Kartice se prihvataju u većini restorana, prodavnica i tržnih centara, ali je dobro imati i nešto gotovine za čaršiju, ulične štandove i taksi. Novac je najpovoljnije mijenjati u mjenjačnicama u gradu, a ne na aerodromu. Napojnice od 5–10% u restoranima su uobičajene.',
+      },
+      {
+        title: 'Hrana',
+        icon: '🥙',
+        text: 'Obavezno probajte döner, balık ekmek (sendvič s ribom) kod Galata mosta, simit, baklavu, lokum, tursku kahvu i čaj koji se pije na svakom koraku. Vodu iz česme ne preporučujemo piti — kupujte flaširanu vodu.',
+      },
+      {
+        title: 'Klima i odjeća',
+        icon: '🧥',
+        text: 'Istanbul krajem decembra i početkom januara ima hladnu i vlažnu zimsku klimu. Temperature se tokom dana najčešće kreću oko 5–10°C, uz moguću kišu i vjetar, posebno uz Bosfor. Za novogodišnju noć napolju ponesite toplu jaknu, kapu, šal, rukavice i udobnu obuću za hodanje.',
+      },
+      {
+        title: 'Sigurnost',
+        icon: '🛡',
+        text: 'Istanbul je uglavnom siguran grad, ali je za novogodišnju noć u gužvi potreban dodatni oprez. Pazite na džeparoše oko Sultanahmeta, Taksima, Istiklal ulice i u javnom prevozu. Pasoš i vrijednosti čuvajte na sigurnom, a tokom dočeka se držite grupe i dogovorenog mjesta okupljanja.',
+      },
+      {
+        title: 'Ulazne isprave',
+        icon: '🛂',
+        text: 'Državljanima BiH za ulazak u Tursku nije potrebna viza. Potreban je pasoš koji važi najmanje 150 dana od dana ulaska u zemlju.',
+      },
+      {
+        title: 'Prevoz',
+        icon: '🚇',
+        text: 'Javni prevoz (metro, tramvaj, trajekti) je razvijen i povoljan — najpraktičnije je kupiti Istanbulkart karticu koja važi za sva prevozna sredstva. Trajekti preko Bosfora su ujedno i odličan način da vidite grad s vode.',
+      },
+      {
+        title: 'Suveniri i shopping',
+        icon: '🎁',
+        text: 'Kapali čaršija i Egipatska (začinska) čaršija su raj za suvenire: turske lampe, keramika, ćilimi, začini, lokum i čaj. Cjenkanje je u čaršijama uobičajeno i očekivano. Za brendove i modernu kupovinu tu su Istiklal ulica i veliki tržni centri.',
+      },
+    ],
+    gallery: [
+      { src: '/images/istanbul-gallery/aja-sofija.jpg', caption: 'Aja Sofija' },
+      { src: '/images/istanbul-gallery/plava-dzamija.jpg', caption: 'Plava džamija' },
+      { src: '/images/istanbul-gallery/bosfor.jpg', caption: 'Bosfor' },
+      { src: '/images/istanbul-gallery/kapali-carsija.jpg', caption: 'Kapali čaršija' },
+    ],
+    languagePhrases: [
+      { phrase: 'Zdravo', translation: 'Merhaba' },
+      { phrase: 'Hvala', translation: 'Teşekkürler' },
+      { phrase: 'Da / Ne', translation: 'Evet / Hayır' },
+      { phrase: 'Molim', translation: 'Lütfen' },
+      { phrase: 'Izvinite', translation: 'Pardon' },
+      { phrase: 'Dobro jutro', translation: 'Günaydın' },
+      { phrase: 'Dobro veče', translation: 'İyi akşamlar' },
+      { phrase: 'Doviđenja', translation: 'Hoşça kal' },
+      { phrase: 'Sretna Nova godina', translation: 'Mutlu yıllar' },
+      { phrase: 'Gdje je…?', translation: '… nerede?' },
+      { phrase: 'Koliko košta?', translation: 'Ne kadar?' },
+      { phrase: 'Prijatno', translation: 'Afiyet olsun' },
     ],
   },
 
